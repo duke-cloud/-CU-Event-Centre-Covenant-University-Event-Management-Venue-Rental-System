@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Vendor Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">Vendor Dashboard</h1>
+        <p class="lead opacity-75 mt-2">Welcome, {{ vendor.name }}</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-card text-center p-4">
+                <div class="stat-num">{{ bookings.count }}</div>
+                <div class="text-muted small">Total Bookings</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card text-center p-4">
+                <div class="stat-num">{{ bookings|length }}</div>
+                <div class="text-muted small">This Month</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card text-center p-4">
+                <div class="stat-num">{{ vendor.category }}</div>
+                <div class="text-muted small">Category</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card text-center p-4">
+                <div class="stat-num">₦{{ vendor.price|floatformat:"0" }}</div>
+                <div class="text-muted small">Your Rate</div>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="fw-bold mb-3">My Bookings</h5>
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-hover rounded-3 overflow-hidden">
+            <thead style="background: var(--primary); color: white;">
+                <tr>
+                    <th>Event</th>
+                    <th>Client</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bv in bookings %}
+                <tr>
+                    <td class="fw-semibold">{{ bv.booking.event_name }}</td>
+                    <td>{{ bv.booking.user.get_full_name|default:bv.booking.user.username }}</td>
+                    <td>{{ bv.booking.event_centre.name }}</td>
+                    <td>{{ bv.booking.event_date|date:"d M Y" }}</td>
+                    <td>
+                        <span class="badge rounded-pill status-{{ bv.booking.status }}">
+                            {{ bv.booking.get_status_display }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-inbox display-2 mb-3 d-block"></i>
+        <h5>No bookings yet</h5>
+        <p>You'll see your bookings here once clients start booking you.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.stat-card { background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); }
+.stat-num { font-size: 1.8rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+.status-pending { background: #fff3cd; color: #856404; }
+.status-confirmed { background: #d1e7dd; color: #0a5436; }
+.status-cancelled { background: #f8d7da; color: #842029; }
+.status-completed { background: #cfe2ff; color: #084298; }
+</style>
+{% endblock %}

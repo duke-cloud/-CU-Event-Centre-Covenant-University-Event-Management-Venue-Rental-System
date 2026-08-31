@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">About Us</h1>
+        <p class="lead mt-2 opacity-75">Covenant University's Event Management Platform</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-6">
+            <h2 class="display-font fw-bold" style="color: var(--primary)">Turning Events Into Memories</h2>
+            <div class="divider mb-4" style="width:60px;height:3px;background:var(--secondary);border-radius:2px;"></div>
+            <p class="lead text-muted">CU Event Centre is Covenant University's premier event planning and venue rental platform. We connect event organisers with world-class venues, professional photographers, decorators, caterers, and entertainers.</p>
+            <p class="text-muted">Our mission is to make every event — from weddings to corporate functions, birthday parties to graduation celebrations — extraordinary and hassle-free.</p>
+            <div class="row g-3 mt-3">
+                <div class="col-6">
+                    <div class="about-stat">
+                        <div class="about-stat-num">8+</div>
+                        <div class="text-muted small">Unique Venues</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="about-stat">
+                        <div class="about-stat-num">2500</div>
+                        <div class="text-muted small">Max Capacity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="about-visual">
+                <div class="about-badge-grid">
+                    <div class="about-badge"><i class="bi bi-camera-fill"></i><span>Photography</span></div>
+                    <div class="about-badge"><i class="bi bi-palette-fill"></i><span>Decoration</span></div>
+                    <div class="about-badge"><i class="bi bi-music-note-beamed"></i><span>Entertainment</span></div>
+                    <div class="about-badge"><i class="bi bi-cup-hot-fill"></i><span>Catering</span></div>
+                    <div class="about-badge"><i class="bi bi-mic-fill"></i><span>MC Services</span></div>
+                    <div class="about-badge"><i class="bi bi-clipboard-check-fill"></i><span>Coordination</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Venues Overview -->
+    <div class="section-header mt-5">
+        <h2>Our Event Spaces</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+            <div class="venue-info-card text-center p-4">
+                <i class="bi bi-building-fill fs-1 mb-2" style="color:var(--secondary)"></i>
+                <h5 class="fw-bold">Integrity Hall</h5>
+                <p class="text-muted small">Capacity: 2,500 people<br>Grand hall for large events</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="venue-info-card text-center p-4">
+                <i class="bi bi-building fs-1 mb-2" style="color:var(--secondary)"></i>
+                <h5 class="fw-bold">Dilecta Hall</h5>
+                <p class="text-muted small">Capacity: 300 people<br>Mid-size elegant venue</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="venue-info-card text-center p-4">
+                <i class="bi bi-tree-fill fs-1 mb-2" style="color:var(--secondary)"></i>
+                <h5 class="fw-bold">Goodness Field</h5>
+                <p class="text-muted small">Capacity: 500 people<br>Beautiful outdoor field</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="venue-info-card text-center p-4">
+                <i class="bi bi-water fs-1 mb-2" style="color:var(--secondary)"></i>
+                <h5 class="fw-bold">Swimming Pool</h5>
+                <p class="text-muted small">Capacity: 20 people<br>Poolside events & parties</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <div class="section-header mt-5">
+        <h2>Our Team & Partners</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4 col-lg-3">
+            <div class="team-card text-center p-4">
+                <div class="team-avatar"><i class="bi bi-person-fill"></i></div>
+                <h6 class="fw-bold mt-3">Miss Gift</h6>
+                <p class="text-muted small">Event Coordinator</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <div class="team-card text-center p-4">
+                <div class="team-avatar"><i class="bi bi-camera-fill"></i></div>
+                <h6 class="fw-bold mt-3">Daisy Photography</h6>
+                <p class="text-muted small">Official Photographer</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <div class="team-card text-center p-4">
+                <div class="team-avatar"><i class="bi bi-mic-fill"></i></div>
+                <h6 class="fw-bold mt-3">Miss Anita</h6>
+                <p class="text-muted small">MC / Compere</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <div class="team-card text-center p-4">
+                <div class="team-avatar"><i class="bi bi-music-note-beamed"></i></div>
+                <h6 class="fw-bold mt-3">CU Choir</h6>
+                <p class="text-muted small">Live Entertainment</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="text-center mt-5 py-5 contact-cta rounded-3 p-4">
+        <h3 class="fw-bold text-white">Ready to Plan Your Event?</h3>
+        <p class="text-white-50 mb-4">Contact us or book directly online</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="/book/" class="btn btn-gold px-4 py-2"><i class="bi bi-calendar-check me-2"></i>Book Online</a>
+            <a href="mailto:events@covenantuniversity.edu.ng" class="btn btn-outline-light px-4 py-2"><i class="bi bi-envelope me-2"></i>Email Us</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-stat { padding: 1rem; background: var(--accent); border-radius: 12px; text-align: center; }
+    .about-stat-num { font-size: 2rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+    .about-visual { background: linear-gradient(135deg, var(--primary), #2d5a8e); border-radius: 20px; padding: 2.5rem; }
+    .about-badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .about-badge {
+        background: rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem;
+        text-align: center; color: white;
+        display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .about-badge i { font-size: 1.5rem; color: var(--secondary); }
+    .about-badge span { font-size: 0.85rem; font-weight: 600; }
+    .venue-info-card {
+        background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        transition: transform 0.3s;
+    }
+    .venue-info-card:hover { transform: translateY(-4px); }
+    .team-card { background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); }
+    .team-avatar {
+        width: 60px; height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.5rem; margin: 0 auto;
+    }
+    .contact-cta { background: linear-gradient(135deg, var(--dark), var(--primary)); }
+</style>
+{% endblock %}

@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="container h-100 d-flex align-items-center">
+            <div class="row w-100">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <div class="hero-badge mb-3">
+                        <i class="bi bi-stars me-2"></i>Covenant University's Premier Event Hub
+                    </div>
+                    <h1 class="display-3 fw-bold text-white mb-4">
+                        Create <span class="text-gold">Unforgettable</span><br>Moments
+                    </h1>
+                    <p class="lead text-white-75 mb-4">
+                        From intimate gatherings to grand celebrations — book world-class venues, photographers, decorators, and more all in one place.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="/book/" class="btn btn-gold btn-lg px-4 py-3 fw-bold">
+                            <i class="bi bi-calendar-check me-2"></i>Book Now
+                        </a>
+                        <a href="/venues/" class="btn btn-outline-light btn-lg px-4 py-3">
+                            <i class="bi bi-grid me-2"></i>View Venues
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Strip -->
+<section class="stats-strip py-4">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Venues</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number">2500</div>
+                    <div class="stat-label">Max Capacity</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Service Partners</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Venues -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Venues</h2>
+            <div class="divider"></div>
+            <p class="text-muted">Elegant spaces for every occasion</p>
+        </div>
+        <div class="row g-4">
+            {% for venue in venues %}
+            <div class="col-md-6 col-lg-3">
+                <div class="venue-card card h-100">
+                    {% if venue.image %}
+                    <img src="{{ venue.image.url }}" class="card-img-top" alt="{{ venue.name }}">
+                    {% else %}
+                    <div class="venue-placeholder">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ venue.name }}</h5>
+                        <p class="text-muted small">{{ venue.description|truncatechars:80 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="capacity-badge"><i class="bi bi-people me-1"></i>{{ venue.capacity }}</span>
+                            <span class="price-badge">₦{{ venue.price_per_day|floatformat:"0" }}</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a href="/venues/{{ venue.pk }}/" class="btn btn-primary-custom w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">
+                <i class="bi bi-building fs-1"></i>
+                <p>Venues coming soon. Check back later!</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="/venues/" class="btn btn-outline-primary px-4">See All Venues <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <div class="divider"></div>
+            <p class="text-muted">Everything you need for a perfect event</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="service-card text-center p-3">
+                    <div class="service-icon"><i class="bi bi-camera"></i></div>
+                    <h6 class="mt-2 fw-bold">Photography</h6>
+                    <p class="small text-muted">Professional event photographers</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="service-card text-center p-3">
+                    <div class="service-icon"><i class="bi bi-palette"></i></div>
+                    <h6 class="mt-2 fw-bold">Decoration</h6>
+                    <p class="small text-muted">Creative event decoration</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="service-card text-center p-3">
+                    <div class="service-icon"><i class="bi bi-music-note-beamed"></i></div>
+                    <h6 class="mt-2 fw-bold">Entertainment</h6>
+                    <p class="small text-muted">Live bands & choirs</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="service-card text-center p-3">
+                    <div class="service-icon"><i class="bi bi-cup-hot"></i></div>
+                    <h6 class="mt-2 fw-bold">Catering</h6>
+                    <p class="small text-muted">Food, drinks & cakes</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="service-card text-center p-3">
+                    <div class="service-icon"><i class="bi bi-mic"></i></div>
+                    <h6 class="mt-2 fw-bold">MC Services</h6>
+                    <p class="small text-muted">Experienced emcees</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="service-card text-center p-3">
+                    <div class="service-icon"><i class="bi bi-clipboard-check"></i></div>
+                    <h6 class="mt-2 fw-bold">Coordination</h6>
+                    <p class="small text-muted">Full event coordination</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+{% if gallery %}
+<section class="py-5">
+    <div class="container">
+        <div class="section-header">
+            <h2>Gallery</h2>
+            <div class="divider"></div>
+            <p class="text-muted">A glimpse of the magic we create</p>
+        </div>
+        <div class="row g-3">
+            {% for img in gallery %}
+{% if img.image %}
+<div class="col-6 col-md-4">
+    <div class="gallery-item">
+        <img src="{{ img.image.url }}" alt="{{ img.title }}">
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+           
+        </div>
+        <div class="text-center mt-4">
+            <a href="/gallery/" class="btn btn-gold px-4">View Full Gallery <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5 cta-section">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <h2 class="display-5 fw-bold text-white mb-3">Ready to Book Your Event?</h2>
+                <p class="lead text-white-75 mb-4">Join hundreds of satisfied clients who have hosted unforgettable events at Covenant University.</p>
+                {% if user.is_authenticated %}
+                <a href="/book/" class="btn btn-gold btn-lg px-5 py-3 fw-bold">
+                    <i class="bi bi-calendar-plus me-2"></i>Make a Booking
+                </a>
+                {% else %}
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="/accounts/signup/" class="btn btn-gold btn-lg px-4 py-3 fw-bold">
+                        <i class="bi bi-person-plus me-2"></i>Create Account
+                    </a>
+                    <a href="/accounts/login/" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        height: 85vh;
+        min-height: 550px;
+        background: linear-gradient(135deg, #0d2137, #1a3a5c, #2d5a8e);
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='rgba(201,168,76,0.05)' d='M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,128C672,107,768,85,864,90.7C960,96,1056,128,1152,133.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: bottom;
+    }
+    .hero-overlay { height: 100%; position: relative; }
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(201,168,76,0.2);
+        color: #c9a84c;
+        border: 1px solid rgba(201,168,76,0.4);
+        border-radius: 25px;
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .text-gold { color: #c9a84c !important; }
+    .text-white-75 { color: rgba(255,255,255,0.75); }
+    .btn-gold { background: #c9a84c; color: #0d2137; border: none; font-weight: 700; border-radius: 8px; transition: all 0.3s; }
+    .btn-gold:hover { background: #b8933a; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+
+    .stats-strip { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .stat-item { padding: 0.5rem; }
+    .stat-number { font-size: 2rem; font-weight: 700; color: #1a3a5c; font-family: 'Playfair Display', serif; }
+    .stat-label { font-size: 0.8rem; color: #6c757d; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+    .service-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        transition: transform 0.3s;
+        height: 100%;
+    }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-icon {
+        width: 55px; height: 55px;
+        background: linear-gradient(135deg, #1a3a5c, #2d5a8e);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto;
+        font-size: 1.4rem;
+        color: #c9a84c;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, #0d2137, #1a3a5c);
+        position: relative;
+        overflow: hidden;
+    }
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -10%;
+        width: 300px; height: 300px;
+        background: rgba(201,168,76,0.05);
+        border-radius: 50%;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<div class="min-vh-75 d-flex align-items-center py-5" style="background: linear-gradient(135deg, #f0f4f8, #e8f4f8);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="auth-card">
+                    <div class="cu-logo">CU</div>
+                    <h3 class="text-center fw-bold mb-1">Welcome Back</h3>
+                    <p class="text-center text-muted mb-4">Sign in to your CU Event Centre account</p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                <input type="text" name="username" class="form-control border-start-0 ps-0" placeholder="Your username" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                <input type="password" name="password" id="password" class="form-control border-start-0 ps-0" placeholder="Your password" required>
+                                <button type="button" class="btn btn-light border" onclick="togglePass()">
+                                    <i class="bi bi-eye" id="eye-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </button>
+                    </form>
+                    <hr class="my-4">
+                    <p class="text-center text-muted mb-0">
+                        Don't have an account?
+                        <a href="/accounts/signup/" class="fw-bold" style="color: var(--primary)">Sign Up Free</a>
+                    </p>
+                    <p class="text-center mt-2 mb-0">
+                        <a href="/book/" class="small text-muted">Browse without account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePass() {
+    const pw = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+    } else {
+        pw.type = 'password';
+        icon.className = 'bi bi-eye';
+    }
+}
+</script>
+{% endblock %}

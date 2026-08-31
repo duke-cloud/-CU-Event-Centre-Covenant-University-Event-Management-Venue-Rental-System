@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Venues{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">Our Venues</h1>
+        <p class="lead mt-2 opacity-75">Exceptional spaces for every occasion</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        {% for venue in venues %}
+        <div class="col-md-6 col-lg-4">
+            <div class="venue-card card h-100">
+                {% if venue.image %}
+                <img src="{{ venue.image.url }}" class="card-img-top" alt="{{ venue.name }}">
+                {% else %}
+                <div class="venue-placeholder">
+                    <i class="bi bi-building"></i>
+                </div>
+                {% endif %}
+                <div class="card-body p-4">
+                    <h4 class="card-title fw-bold">{{ venue.name }}</h4>
+                    <p class="text-muted">{{ venue.description }}</p>
+                    <div class="d-flex gap-2 mb-3 flex-wrap">
+                        <span class="capacity-badge"><i class="bi bi-people me-1"></i>{{ venue.capacity }} people</span>
+                        <span class="price-badge">₦{{ venue.price_per_day|floatformat:"0" }}/day</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0 px-4 pb-4">
+                    <div class="d-flex gap-2">
+                        <a href="/venues/{{ venue.pk }}/" class="btn btn-outline-primary flex-grow-1">Details</a>
+                        {% if user.is_authenticated %}
+                        <a href="/book/" class="btn btn-gold flex-grow-1">Book Now</a>
+                        {% else %}
+                        <a href="/accounts/login/?next=/book/" class="btn btn-gold flex-grow-1">Book</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5 text-muted">
+            <i class="bi bi-building display-2 mb-3 d-block"></i>
+            <h4>No venues available</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+{% block title %}Book Us{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">Book Your Event</h1>
+        <p class="lead mt-2 opacity-75">Reserve venues, photographers, decorators and more</p>
+    </div>
+</div>
+
+{% if not user.is_authenticated %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="auth-required-box p-5">
+                <i class="bi bi-lock-fill display-3 text-muted mb-4"></i>
+                <h3>Login Required</h3>
+                <p class="text-muted mb-4">You need to be logged in to make a booking. Create an account or login to continue.</p>
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="/accounts/login/?next=/book/" class="btn btn-primary-custom px-4">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                    <a href="/accounts/signup/" class="btn btn-gold px-4">
+                        <i class="bi bi-person-plus me-2"></i>Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+
+<div class="container py-5">
+    <form id="bookingForm" method="POST" action="/book/create/">
+        {% csrf_token %}
+        <div class="row g-4">
+
+            <!-- Left Column: Form -->
+            <div class="col-lg-8">
+
+                <!-- Step 1: Event Details -->
+                <div class="booking-step card mb-4">
+                    <div class="card-body p-4">
+                        <div class="step-header mb-4">
+                            <span class="step-number">1</span>
+                            <div>
+                                <h4 class="mb-0 fw-bold">Event Details</h4>
+                                <small class="text-muted">Tell us about your event</small>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Event Name *</label>
+                                <input type="text" name="event_name" class="form-control" placeholder="e.g., Annual Gala Night, Wedding Reception..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Event Start Date *</label>
+                                <input type="date" name="event_date" id="event_date" class="form-control" required min="{{ today }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Event End Date</label>
+                                <input type="date" name="event_end_date" id="event_end_date" class="form-control" min="{{ today }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Expected Guests *</label>
+                                <input type="number" name="expected_guests" id="expected_guests" class="form-control" placeholder="Number of guests" required min="1">
+                                <div id="capacity_warning" class="text-danger small mt-1 d-none">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>Guest count exceeds venue capacity!
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Special Requests</label>
+                                <textarea name="special_requests" class="form-control" rows="3" placeholder="Any special requirements or notes..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Venue -->
+                <div class="booking-step card mb-4">
+                    <div class="card-body p-4">
+                        <div class="step-header mb-4">
+                            <span class="step-number">2</span>
+                            <div>
+                                <h4 class="mb-0 fw-bold">Select Venue</h4>
+                                <small class="text-muted">Choose your event space</small>
+                            </div>
+                        </div>
+                        <div class="row g-3" id="venue-grid">
+                            {% for venue in venues %}
+                            <div class="col-md-6">
+                                <label class="venue-option w-100" for="venue_{{ venue.pk }}">
+                                    <input type="radio" name="venue" id="venue_{{ venue.pk }}" value="{{ venue.pk }}"
+                                           data-price="{{ venue.price_per_day }}"
+                                           data-capacity="{{ venue.capacity }}"
+                                           data-name="{{ venue.name }}"
+                                           class="venue-radio d-none" required>
+                                    <div class="venue-option-card p-3">
+                                        {% if venue.image %}
+                                        <img src="{{ venue.image.url }}" class="venue-thumb" alt="">
+                                        {% else %}
+                                        <div class="venue-thumb-placeholder"><i class="bi bi-building"></i></div>
+                                        {% endif %}
+                                        <div class="venue-option-info mt-2">
+                                            <h6 class="fw-bold mb-1">{{ venue.name }}</h6>
+                                            <div class="d-flex gap-2 flex-wrap">
+                                                <span class="capacity-badge"><i class="bi bi-people me-1"></i>{{ venue.capacity }}</span>
+                                                <span class="price-badge">₦{{ venue.price_per_day|floatformat:"0" }}/day</span>
+                                            </div>
+                                            <p class="small text-muted mt-1 mb-0">{{ venue.description|truncatechars:60 }}</p>
+                                        </div>
+                                        <div class="venue-check"><i class="bi bi-check-circle-fill text-success"></i></div>
+                                    </div>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div id="availability-info" class="mt-3 d-none">
+                            <div class="alert alert-info mb-0">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <span id="availability-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Select Services -->
+                <div class="booking-step card mb-4">
+                    <div class="card-body p-4">
+                        <div class="step-header mb-4">
+                            <span class="step-number">3</span>
+                            <div>
+                                <h4 class="mb-0 fw-bold">Add Services</h4>
+                                <small class="text-muted">Optional - select additional services</small>
+                            </div>
+                        </div>
+
+                        {% for category in categories %}
+                        {% if category.vendors.count > 0 %}
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-primary mb-3">
+                                <i class="bi {{ category.icon }} me-2"></i>{{ category.name }}
+                            </h6>
+                            <div class="row g-2">
+                                {% for vendor in category.vendors.all %}
+                                {% if vendor.is_available %}
+                                <div class="col-md-6">
+                                    <label class="vendor-card w-100" for="vendor_{{ vendor.pk }}">
+                                        <input type="checkbox" name="vendors" id="vendor_{{ vendor.pk }}"
+                                               value="{{ vendor.pk }}"
+                                               data-price="{{ vendor.price }}"
+                                               data-name="{{ vendor.name }}"
+                                               class="vendor-checkbox d-none">
+                                        <div class="d-flex align-items-start gap-2 p-2">
+                                            <div class="vendor-icon-sm">
+                                                <i class="bi {{ category.icon }}"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="fw-semibold">{{ vendor.name }}</div>
+                                                <div class="small text-muted">{{ vendor.description|truncatechars:50 }}</div>
+                                                <div class="price-badge mt-1">₦{{ vendor.price|floatformat:"0" }}</div>
+                                            </div>
+                                            <div class="check-mark"><i class="bi bi-check-circle-fill text-success"></i></div>
+                                        </div>
+                                    </label>
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Summary -->
+            <div class="col-lg-4">
+                <div id="price-summary">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-receipt me-2"></i>Booking Summary</h5>
+                    <div id="summary-empty" class="text-center text-muted py-3">
+                        <i class="bi bi-cursor-fill fs-3 d-block mb-2"></i>
+                        Select a venue to see your summary
+                    </div>
+                    <div id="summary-details" class="d-none">
+                        <div id="breakdown-list"></div>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Total</span>
+                            <span class="total-price" id="total-amount">₦0</span>
+                        </div>
+                        <div class="mt-3">
+                            <div class="d-flex gap-2 small text-muted mb-1">
+                                <i class="bi bi-person-fill"></i>
+                                <span>{{ user.get_full_name|default:user.username }}</span>
+                            </div>
+                            <div class="d-flex gap-2 small text-muted">
+                                <i class="bi bi-envelope-fill"></i>
+                                <span>{{ user.email }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" id="submit-btn" class="btn btn-gold w-100 py-3 fw-bold" disabled>
+                            <i class="bi bi-check-lg me-2"></i>Confirm Booking
+                        </button>
+                        <p class="text-center small text-muted mt-2">
+                            <i class="bi bi-shield-check me-1"></i>Secure booking
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-required-box {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    .booking-step {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .step-header { display: flex; align-items: center; gap: 1rem; }
+    .step-number {
+        width: 40px; height: 40px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+    .venue-option-card {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    .venue-radio:checked + .venue-option-card {
+        border-color: var(--secondary);
+        background: #fffbf0;
+    }
+    .venue-option-card:hover { border-color: var(--primary); }
+    .venue-thumb {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .venue-thumb-placeholder {
+        width: 100%;
+        height: 100px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2rem;
+        color: rgba(255,255,255,0.7);
+    }
+    .venue-check {
+        position: absolute; top: 8px; right: 8px;
+        display: none;
+    }
+    .venue-radio:checked + .venue-option-card .venue-check { display: block; }
+
+    .vendor-card {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .vendor-checkbox:checked + .vendor-card,
+    .vendor-checkbox:checked ~ .vendor-card {
+        border-color: var(--secondary);
+        background: #fffbf0;
+    }
+    /* Fix: target parent */
+    .vendor-checkbox:checked + div { border-color: var(--secondary); }
+    input[type=checkbox]:checked + .vendor-card-inner { background: red; }
+
+    label.vendor-card:has(input:checked) {
+        border-color: var(--secondary);
+        background: #fffbf0;
+    }
+
+    .vendor-icon-sm {
+        width: 36px; height: 36px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--primary);
+        flex-shrink: 0;
+    }
+    .check-mark { display: none; }
+    label.vendor-card:has(input:checked) .check-mark { display: block; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('event_date').min = today;
+document.getElementById('event_end_date').min = today;
+
+let selectedVenueCapacity = 0;
+
+function formatCurrency(amount) {
+    return '₦' + parseFloat(amount).toLocaleString('en-NG', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+}
+
+function updateSummary() {
+    const venueRadio = document.querySelector('input[name="venue"]:checked');
+    const checkedVendors = document.querySelectorAll('input[name="vendors"]:checked');
+    const summaryEmpty = document.getElementById('summary-empty');
+    const summaryDetails = document.getElementById('summary-details');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (!venueRadio) {
+        summaryEmpty.classList.remove('d-none');
+        summaryDetails.classList.add('d-none');
+        submitBtn.disabled = true;
+        return;
+    }
+
+    summaryEmpty.classList.add('d-none');
+    summaryDetails.classList.remove('d-none');
+    submitBtn.disabled = false;
+
+    let total = parseFloat(venueRadio.dataset.price);
+    let html = `<div class="d-flex justify-content-between mb-2 py-1 border-bottom">
+        <span class="fw-semibold"><i class="bi bi-building me-2 text-muted"></i>${venueRadio.dataset.name}</span>
+        <span>${formatCurrency(venueRadio.dataset.price)}</span>
+    </div>`;
+
+    checkedVendors.forEach(v => {
+        total += parseFloat(v.dataset.price);
+        html += `<div class="d-flex justify-content-between mb-2 py-1">
+            <span class="text-muted small"><i class="bi bi-plus-circle me-2"></i>${v.dataset.name}</span>
+            <span class="small">${formatCurrency(v.dataset.price)}</span>
+        </div>`;
+    });
+
+    document.getElementById('breakdown-list').innerHTML = html;
+    document.getElementById('total-amount').textContent = formatCurrency(total);
+}
+
+// Venue selection
+document.querySelectorAll('.venue-radio').forEach(radio => {
+    radio.addEventListener('change', function() {
+        selectedVenueCapacity = parseInt(this.dataset.capacity);
+        checkCapacityWarning();
+        updateSummary();
+
+        // Fetch availability
+        fetch(`/api/venue/${this.value}/availability/`)
+            .then(r => r.json())
+            .then(data => {
+                const info = document.getElementById('availability-info');
+                const text = document.getElementById('availability-text');
+                if (data.booked_dates.length > 0) {
+                    text.textContent = `${data.venue} is booked on: ${data.booked_dates.join(', ')}. Please avoid these dates.`;
+                    info.classList.remove('d-none');
+                } else {
+                    text.textContent = `${data.venue} is fully available! Capacity: ${data.capacity} people.`;
+                    info.classList.remove('d-none');
+                }
+            });
+    });
+});
+
+// Vendor selection
+document.querySelectorAll('.vendor-checkbox').forEach(cb => {
+    cb.addEventListener('change', updateSummary);
+});
+
+// Capacity warning
+function checkCapacityWarning() {
+    const guests = parseInt(document.getElementById('expected_guests').value);
+    const warning = document.getElementById('capacity_warning');
+    if (selectedVenueCapacity && guests > selectedVenueCapacity) {
+        warning.classList.remove('d-none');
+    } else {
+        warning.classList.add('d-none');
+    }
+}
+
+document.getElementById('expected_guests').addEventListener('input', checkCapacityWarning);
+
+// End date must be after start date
+document.getElementById('event_date').addEventListener('change', function() {
+    document.getElementById('event_end_date').min = this.value;
+});
+
+// Form submission
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    const venueRadio = document.querySelector('input[name="venue"]:checked');
+    if (!venueRadio) {
+        e.preventDefault();
+        alert('Please select a venue!');
+    }
+});
+</script>
+{% endblock %}

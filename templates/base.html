@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CU Event Centre{% endblock %} | Covenant University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --secondary: #c9a84c;
+            --accent: #e8f4f8;
+            --dark: #0d2137;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2d2d2d;
+        }
+
+        h1, h2, h3, .display-font { font-family: 'Playfair Display', serif; }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--secondary) !important;
+        }
+        .navbar-brand span { color: white; }
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--secondary) !important; }
+        .nav-btn {
+            background: var(--secondary);
+            color: var(--dark) !important;
+            border-radius: 25px;
+            padding: 0.4rem 1.2rem !important;
+            font-weight: 600;
+        }
+        .nav-btn:hover { background: #b8933a; color: white !important; }
+
+        /* Page header */
+        .page-header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            background: white;
+            clip-path: ellipse(60% 100% at 50% 100%);
+        }
+
+        /* Cards */
+        .venue-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .venue-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+        .venue-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        .venue-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Price badge */
+        .price-badge {
+            background: var(--secondary);
+            color: var(--dark);
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 0.25rem 0.75rem;
+        }
+
+        /* Capacity badge */
+        .capacity-badge {
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .btn-gold {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-gold:hover { background: #b8933a; transform: translateY(-2px); }
+
+        /* Section headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .section-header .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 0.75rem auto;
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: rgba(255,255,255,0.8);
+            padding: 3rem 0 1.5rem;
+        }
+        footer h5 {
+            color: var(--secondary);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+        footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        footer a:hover { color: var(--secondary); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* Alerts */
+        .alert { border-radius: 10px; border: none; }
+
+        /* Vendor card */
+        .vendor-card {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .vendor-card.selected {
+            border-color: var(--secondary);
+            background: #fffbf0;
+        }
+        .vendor-card:hover { border-color: var(--primary); }
+
+        /* Status badges */
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-confirmed { background: #d1e7dd; color: #0a5436; }
+        .status-cancelled { background: #f8d7da; color: #842029; }
+        .status-completed { background: #cfe2ff; color: #084298; }
+
+        /* Gallery */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1.5px solid #dee2e6;
+            padding: 0.6rem 1rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(26,58,92,0.15);
+        }
+
+        /* Auth cards */
+        .auth-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+        }
+
+        .cu-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        /* Booking summary */
+        #price-summary {
+            background: var(--accent);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 80px;
+        }
+        #price-summary .total-price {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .toast-container { z-index: 9999; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-building me-2"></i>CU <span>Event Centre</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <i class="bi bi-list text-white fs-4"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'venues' %}active{% endif %}" href="/venues/">Venues</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}" href="/gallery/">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="/about/">About Us</a></li>
+                <li class="nav-item"><a class="nav-link nav-btn {% if request.resolver_match.url_name == 'book_us' %}active{% endif %}" href="/book/">Book Us</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i>{{ user.first_name|default:user.username }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/my-bookings/"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+                        <li><a class="dropdown-item" href="/accounts/profile/"><i class="bi bi-gear me-2"></i>Profile</a></li>
+                        {% if user.vendor_profile %}
+                        <li><a class="dropdown-item" href="/vendor/dashboard/"><i class="bi bi-briefcase me-2"></i>Vendor Dashboard</a></li>
+                        {% endif %}
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="/accounts/logout/"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="/accounts/login/">Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="/accounts/signup/">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Messages -->
+{% if messages %}
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    {% for message in messages %}
+    <div class="toast show align-items-center text-white border-0 bg-{% if message.tags == 'error' %}danger{% elif message.tags == 'success' %}success{% elif message.tags == 'warning' %}warning text-dark{% else %}primary{% endif %}" role="alert">
+        <div class="d-flex">
+            <div class="toast-body fw-semibold">
+                <i class="bi bi-{% if message.tags == 'error' %}x-circle{% elif message.tags == 'success' %}check-circle{% else %}info-circle{% endif %} me-2"></i>
+                {{ message }}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Main Content -->
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5><i class="bi bi-building me-2"></i>CU Event Centre</h5>
+                <p>Covenant University's premier event management and venue rental platform. We make your events unforgettable.</p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="#"><i class="bi bi-twitter fs-5"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp fs-5"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/"><i class="bi bi-chevron-right me-1"></i>Home</a></li>
+                    <li><a href="/venues/"><i class="bi bi-chevron-right me-1"></i>Venues</a></li>
+                    <li><a href="/gallery/"><i class="bi bi-chevron-right me-1"></i>Gallery</a></li>
+                    <li><a href="/about/"><i class="bi bi-chevron-right me-1"></i>About Us</a></li>
+                    <li><a href="/book/"><i class="bi bi-chevron-right me-1"></i>Book Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-6">
+                <h5>Our Venues</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/venues/"><i class="bi bi-chevron-right me-1"></i>Integrity Hall</a></li>
+                    <li><a href="/venues/"><i class="bi bi-chevron-right me-1"></i>Dilecta Hall</a></li>
+                    <li><a href="/venues/"><i class="bi bi-chevron-right me-1"></i>Goodness Field</a></li>
+                    <li><a href="/venues/"><i class="bi bi-chevron-right me-1"></i>Open Garden</a></li>
+                    <li><a href="/venues/"><i class="bi bi-chevron-right me-1"></i>Swimming Pool</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5>Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-geo-alt me-2"></i>Covenant University, Ota, Ogun State</li>
+                    <li class="mt-2"><i class="bi bi-telephone me-2"></i>+234 812 345 6789</li>
+                    <li class="mt-2"><i class="bi bi-envelope me-2"></i>events@covenantuniversity.edu.ng</li>
+                    <li class="mt-2"><i class="bi bi-clock me-2"></i>Mon-Fri: 8am - 6pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Covenant University Event Centre. All rights reserved. | Designed for academic purposes.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+<script>
+    // Auto-dismiss toasts after 5 seconds
+    document.querySelectorAll('.toast').forEach(t => {
+        setTimeout(() => {
+            const toast = bootstrap.Toast.getInstance(t) || new bootstrap.Toast(t);
+            toast.hide();
+        }, 5000);
+    });
+</script>
+</body>
+</html>
